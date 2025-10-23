@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Return & Refund Manager</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+<header>
+  <div class="header-content">
+    <h1><i class="fas fa-exchange-alt"></i> Return & Refund Manager</h1>
+    <div class="header-stats">
+      <div class="stat-card">
+        <span class="stat-number" id="total-customers">0</span>
+        <span class="stat-label">Total Customers</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-number" id="total-requests">0</span>
+        <span class="stat-label">Total Requests</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-number" id="pending-requests">0</span>
+        <span class="stat-label">Pending</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-number" id="approved-requests">0</span>
+        <span class="stat-label">Approved</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-number" id="refunded-requests">0</span>
+        <span class="stat-label">Refunded</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- Customers Section -->
+  <section class="dashboard-section">
+    <div class="section-header">
+      <h2><i class="fas fa-users"></i> Customers Management</h2>
+      <div class="section-controls">
+        <div class="search-box">
+          <input type="text" id="customer-search" placeholder="Search customers...">
+          <i class="fas fa-search"></i>
+        </div>
+        <button class="btn-primary" onclick="showCustomerForm()">
+          <i class="fas fa-plus"></i> Add Customer
+        </button>
+      </div>
+    </div>
+
+    <div class="table-container">
+      <table id="customers-table">
+        <thead>
+        <tr>
+          <th data-sort="id">ID <i class="fas fa-sort"></i></th>
+          <th data-sort="name">Name <i class="fas fa-sort"></i></th>
+          <th data-sort="email">Email <i class="fas fa-sort"></i></th>
+          <th>Actions</th>
+        </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+      <div class="pagination" id="customer-pagination">
+        <button id="customer-prev" class="pagination-btn" disabled>
+          <i class="fas fa-chevron-left"></i> Previous
+        </button>
+        <span id="customer-page-info">Page 1 of 1</span>
+        <button id="customer-next" class="pagination-btn" disabled>
+          Next <i class="fas fa-chevron-right"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Customer Form Modal -->
+    <div id="customer-form-modal" class="modal">
+      <div class="modal-content">
+        <span class="close" onclick="closeCustomerForm()">&times;</span>
+        <h3 id="customer-form-title">Add New Customer</h3>
+        <form id="customer-form">
+          <input type="hidden" id="customer-id">
+          <div class="form-group">
+            <label for="customer-name">Full Name *</label>
+            <input type="text" id="customer-name" placeholder="Enter customer name" required>
+            <div class="error-message" id="customer-name-error"></div>
+          </div>
+          <div class="form-group">
+            <label for="customer-email">Email Address *</label>
+            <input type="email" id="customer-email" placeholder="Enter email address" required>
+            <div class="error-message" id="customer-email-error"></div>
+          </div>
+          <div class="form-actions">
+            <button type="button" class="btn-secondary" onclick="closeCustomerForm()">
+              <i class="fas fa-times"></i> Cancel
+            </button>
+            <button type="submit" class="btn-primary">
+              <i class="fas fa-save"></i> Save Customer
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Return Requests Section -->
+  <section class="dashboard-section">
+    <div class="section-header">
+      <h2><i class="fas fa-undo-alt"></i> Return Requests Management</h2>
+      <div class="section-controls">
+        <div class="search-box">
+          <input type="text" id="request-search" placeholder="Search requests...">
+          <i class="fas fa-search"></i>
+        </div>
+        <button class="btn-primary" onclick="showRequestForm()">
+          <i class="fas fa-plus"></i> Add Request
+        </button>
+      </div>
+    </div>
+
+    <div class="table-container">
+      <table id="requests-table">
+        <thead>
+        <tr>
+          <th data-sort="id">ID <i class="fas fa-sort"></i></th>
+          <th data-sort="productName">Product <i class="fas fa-sort"></i></th>
+          <th data-sort="reason">Reason <i class="fas fa-sort"></i></th>
+          <th data-sort="customer.name">Customer <i class="fas fa-sort"></i></th>
+          <th data-sort="status">Status <i class="fas fa-sort"></i></th>
+          <th>Actions</th>
+        </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+      <div class="pagination" id="request-pagination">
+        <button id="request-prev" class="pagination-btn" disabled>
+          <i class="fas fa-chevron-left"></i> Previous
+        </button>
+        <span id="request-page-info">Page 1 of 1</span>
+        <button id="request-next" class="pagination-btn" disabled>
+          Next <i class="fas fa-chevron-right"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Return Request Form Modal -->
+    <div id="request-form-modal" class="modal">
+      <div class="modal-content">
+        <span class="close" onclick="closeRequestForm()">&times;</span>
+        <h3 id="request-form-title">Create Return Request</h3>
+        <form id="request-form">
+          <input type="hidden" id="request-id">
+          <div class="form-group">
+            <label for="request-product">Product Name *</label>
+            <input type="text" id="request-product" placeholder="Enter product name" required>
+            <div class="error-message" id="request-product-error"></div>
+          </div>
+          <div class="form-group">
+            <label for="request-reason">Return Reason *</label>
+            <textarea id="request-reason" rows="3" placeholder="Describe the reason for return" required></textarea>
+            <div class="error-message" id="request-reason-error"></div>
+          </div>
+          <div class="form-group">
+            <label for="request-customer">Customer *</label>
+            <select id="request-customer" required>
+              <option value="">Select a customer</option>
+            </select>
+            <div class="error-message" id="request-customer-error"></div>
+          </div>
+          <div class="form-group">
+            <label for="request-status">Status</label>
+            <select id="request-status">
+              <option value="Pending">Pending</option>
+              <option value="Approved">Approved</option>
+              <option value="Refunded">Refunded</option>
+              <option value="Rejected">Rejected</option>
+            </select>
+          </div>
+          <div class="form-actions">
+            <button type="button" class="btn-secondary" onclick="closeRequestForm()">
+              <i class="fas fa-times"></i> Cancel
+            </button>
+            <button type="submit" class="btn-primary">
+              <i class="fas fa-save"></i> Save Request
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Toast Notification -->
+<div id="toast" class="toast"></div>
+
+<!-- Loading Spinner -->
+<div id="loading" class="loading">
+  <div class="spinner"></div>
+  <p>Loading...</p>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
